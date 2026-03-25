@@ -1,0 +1,28 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# ----- NumPy -----
+# Create sample numeric data
+x = np.linspace(0, 10, 50)
+y = 3 * x + 5 + np.random.randn(50) * 2  # linear + noise
+
+# ----- Pandas -----
+# Put data into a DataFrame
+df = pd.DataFrame({
+    "x": x,
+    "y": y
+})
+
+print("First 5 rows:")
+display(df.head())
+
+# ----- Matplotlib -----
+# Plot the data
+plt.figure(figsize=(6,4))
+plt.scatter(df["x"], df["y"])
+plt.title("Sample Data (NumPy + Pandas + Matplotlib)")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.show()
+
